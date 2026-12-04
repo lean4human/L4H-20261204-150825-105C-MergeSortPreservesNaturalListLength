@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constructors include the empty list and the singleton [0]. A list such as [2, 0, 2] represents repetition, zero, and an unsorted input together.",
+      "clause": "domain",
+      "conclusion": "For each list in this domain the target asserts an equality between the length after merge sort and the length of that same input.",
+      "definitions": "The Lean inductive type List Nat consists of finite lists whose entries have type Nat. Length counts each occurrence, so repeated entries contribute individually.",
+      "dependencies": "Nat, List, and List.length are supplied by Lean 4.35.0. The frozen registry pins Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679 and the frozen target imports Mathlib.",
+      "hypotheses": "The source specifies finite natural-number inputs with arbitrary order. This domain is represented by the type itself and needs no sortedness, positivity or distinctness premise.",
+      "nonvacuity": "The closed values [] and [0] instantiate the binder. In Lean 4.35.0 I instantiated the length theorem at both and obtained lengths zero and one.",
+      "quantifiers": "The single leading universal binder takes xs through every List Nat. There are no separate quantified parameters for size, a comparator, or a proof of membership.",
+      "scope_and_credit": "Lean4Human selects the finite lists of natural numbers for this exercise. The underlying general theorem is credited in the manuscript to the Lean standard library contributors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The mergeSort equations return [] on [] and [a] on [a]. Computing the repeated-value input [2, 0, 2] in Lean 4.35.0 gave [0, 2, 2].",
+      "clause": "ascending-sort",
+      "conclusion": "The length on the left is taken after applying this precise library sorting function to xs. The right-hand length in the next clause refers to the original xs.",
+      "definitions": "Lean 4.35.0 defines List.mergeSort in Init/Data/List/Sort/Basic.lean, line 79. At Nat, I checked by rfl that xs.mergeSort equals xs.mergeSort (fun a b => decide (a ≤ b)). This uses the usual ascending natural order.",
+      "dependencies": "List.mergeSort is provided by leanprover/lean4 at eb6cafb7290e8bd5f2937522d8d804f58f02bafc (v4.35.0). The default comparison on Nat elaborates using decidable natural-number order.",
+      "hypotheses": "The comparator is specified by the operation. No precondition on the order of adjacent values or on ties is imposed on xs.",
+      "nonvacuity": "The repeated-value input exercises both a smaller element and a tie. It is an inhabited instance of the actual default-comparator operation.",
+      "quantifiers": "For that same universally quantified xs the expression xs.mergeSort fixes the comparator by default. The source and target quantify over the input lists alone.",
+      "scope_and_credit": "Merge sort and its comparator come from the standard library. The source identifies the operation so its output length can be compared. The claimed result concerns cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "I checked that instantiating List.length_mergeSort yields 0 for the sorted empty input, 1 for [0], and 3 for [2, 0, 2]. Each result equals the length before sorting.",
+      "clause": "length",
+      "conclusion": "List.length_mergeSort xs gives exactly this equality at type Nat and the inferred default comparator. I checked the specialization directly with Lean 4.35.0.",
+      "definitions": "List.length maps a list to a Nat by counting its entries. The Lean equality compares (xs.mergeSort).length on the left and xs.length on the right, in the order used in the source.",
+      "dependencies": "Lean 4.35.0, Init/Data/List/Sort/Lemmas.lean, lines 325–326, derives List.length_mergeSort from (mergeSort_perm l le).length_eq. I checked its full type with #check @List.length_mergeSort.",
+      "hypotheses": "The equality is unconditional. The available general length theorem accepts any Boolean comparator, so specializing it to the default comparison introduces no order-law premises.",
+      "nonvacuity": "The nonempty unsorted list [2, 0, 2] has length three, and its evaluated sorted output [0, 2, 2] has length three. The theorem also covers every other finite size.",
+      "quantifiers": "The equality lies under the single ∀ xs : List Nat binder. Both occurrences of xs denote the same input, regardless of its finite length.",
+      "scope_and_credit": "This specializes a known theorem by the Lean standard library contributors. The target concludes only equality of lengths, with no additional mathematical claim about complexity or ordering proofs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe5b56ed854d71f74276cae498d2085e8d5ac6957c882575fccade9dd109927a",
+  "repository": "lean4human/L4H-20261204-150825-105C-MergeSortPreservesNaturalListLength",
+  "reviewer_operation": "sort-source-audit-6f3742fa-889c-47ba-af7a-fb130ba7f075",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I reviewed the full root README.md at commit 35711582b4a0c441e58eface8c6816a640b916e4, the frozen portal preparation and Lean source at that commit, and each proposal excerpt. The original statement and its definitions specify one arbitrary finite natural-number list, its default ascending merge sort, and equality of the two lengths. The domain includes zero values, an empty input and repeated elements. The evidence of prior work names List.length_mergeSort. The remainder of the README supplies generic workspace instructions and explicitly separate demonstration problems. The three clauses together cover the entire sorting proposition. Independent reviewer: Codex agent codex/root/identity, session 8e58ea18-e469-4d25-a860-950c51ef11a9.",
+  "source_digest": "5f982dd6d3d88cb62e275b4ebbbe7a28fec71ea459e54438c02e7bed3934116d",
+  "target_id": "merge-sort-length"
+}

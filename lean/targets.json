@@ -9,5 +9,57 @@
   "harness_revision": "cf81743c82e46e0ab32f752566fa6f727962e770",
   "repository": "lean4human/L4H-20261204-150825-105C-MergeSortPreservesNaturalListLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "merge-sort-length": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every finite list of natural numbers, sorting it with Lean’s default ascending merge sort produces a list of the same length. Empty lists and duplicates are included.",
+          "title": "Merge sort preserves the length of every list of natural numbers",
+          "value": "Length is a simple invariant for checking what this sorting operation preserves.\n\nA checked proof links the exact published proposition to the standard library theorem.\n\nThe Lean standard library contributors proved List.length_mergeSort. Lean4Human supplies this natural-number exercise."
+        },
+        "zh": {
+          "statement": "对任意有限自然数列表 xs，按自然数通常次序对 xs 作归并排序，结果列表的长度等于 xs 的长度。 元素是自然数，列表有限。可含重复元素，也可为空。使用 Lean 4 标准库 List.mergeSort 的默认升序比较。",
+          "title": "自然数列表经归并排序后长度不变",
+          "value": "列表长度是检查排序前后元素数量是否一致的一个不变量。\n\n经核验的证明将这道试点题的陈述与标准库已有的长度定理对应起来。\n\nLean4Human 跨学科公开试点。该陈述是 Lean 4 标准库定理 List.length_mergeSort 在自然数通常次序下的实例。原形式化结果归 Lean 4 标准库贡献者。"
+        }
+      },
+      "review": {
+        "boundary_cases": "The empty input has length zero. Singleton and repeated-element lists are included, and there is no bound on input length.",
+        "correspondence": {
+          "conclusion": "For every input list, the output of mergeSort has exactly the same length as the input.",
+          "correspondence": "The Lean universal binder supplies exactly one list, and both length expressions refer to that list, once after default merge sort and once before. The equality matches the source order.",
+          "definitions": "List Nat is Lean's finite list of natural numbers. List.mergeSort with its default comparator sorts these values by ascending natural order. List.length counts elements including repetitions.",
+          "hypotheses": "The input can be any finite list of natural numbers. Empty lists, duplicate values and arbitrary input order are included.",
+          "reviewer": "sort-source-audit-6f3742fa-889c-47ba-af7a-fb130ba7f075",
+          "scope": "The exercise instantiates the Lean standard library length_mergeSort result at Nat. It asserts preservation of length; it makes no further claim about sortedness, stability or running time.",
+          "source_statement": "对任意有限自然数列表 xs，按自然数通常次序对 xs 作归并排序，结果列表的长度等于 xs 的长度。"
+        },
+        "dependencies": "The pinned Lean environment supplies Nat, List, List.length and List.mergeSort with its default comparison. The source identifies List.length_mergeSort as the previously proved general result.",
+        "domains": "The input xs ranges over every finite Lean List Nat. Entries range over all natural numbers, with arbitrary order and repetitions.",
+        "evidence": {
+          "audit_sha256": "46eb248baeca73ea6c6b24b12f5d9844d454561ec07c389a953cf79b5e72725e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe5b56ed854d71f74276cae498d2085e8d5ac6957c882575fccade9dd109927a"
+        },
+        "nonvacuity": "The domain contains the empty list, [0], and [2, 0, 2]. There are no premises, including assumptions about whether the input is already sorted.",
+        "preparer": "codex-template-sort-95a1e885-e014-4532-85e3-7e64afbb6655",
+        "reviewer": "sort-source-audit-6f3742fa-889c-47ba-af7a-fb130ba7f075",
+        "source_sha256": "5f982dd6d3d88cb62e275b4ebbbe7a28fec71ea459e54438c02e7bed3934116d",
+        "target_digest": "085de38636bab0ac2b4735c60ffcf6ef10b41c448de380737ffd403bfb50911c"
+      },
+      "source": {
+        "authors": [
+          "Lean4Human"
+        ],
+        "locator": "Original statement, Source or original work, Definitions and assumptions.",
+        "path": "README.md",
+        "prior_credit": "Lean4Human 跨学科公开试点。该陈述是 Lean 4 标准库定理 List.length_mergeSort 在自然数通常次序下的实例。原形式化结果归 Lean 4 标准库贡献者。",
+        "revision": "35711582b4a0c441e58eface8c6816a640b916e4",
+        "sha256": "5f982dd6d3d88cb62e275b4ebbbe7a28fec71ea459e54438c02e7bed3934116d"
+      },
+      "state": "ready",
+      "target_digest": "085de38636bab0ac2b4735c60ffcf6ef10b41c448de380737ffd403bfb50911c"
+    }
+  }
 }
